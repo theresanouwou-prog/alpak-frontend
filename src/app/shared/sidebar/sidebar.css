@@ -1,0 +1,25 @@
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a73e8 0%, #0d47a1 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.sidebar-link {
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.sidebar-header {
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
