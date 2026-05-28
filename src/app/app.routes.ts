@@ -16,6 +16,9 @@ export const routes: Routes = [
   { path: 'matieres-premieres', loadComponent: () =>
       import('./pages/matieres-premieres/matieres-premieres').then(m => m.MatieresPremieresComponent),
       canActivate: [AuthGuard] },
+      { path: 'technologies', loadComponent: () =>
+    import('./pages/technologies/technologies').then(m => m.TechnologiesComponent),
+    canActivate: [AuthGuard] },
   { path: 'machines', loadComponent: () =>
       import('./pages/machines/machines').then(m => m.MachineComponent),
       canActivate: [AuthGuard] },
@@ -37,5 +40,6 @@ export const routes: Routes = [
   { path: 'alertes', loadComponent: () =>
       import('./pages/alertes/alertes').then(m => m.AlertesComponent),
       canActivate: [AuthGuard] },
+      
   { path: '**', redirectTo: '/login' }
 ];

@@ -14,42 +14,52 @@ import { NavbarComponent } from '../shared/navbar/navbar';
 })
 export class DashboardComponent implements OnInit {
 
-  stats = {
-    lots: 0,
-    machines: 0,
-    alertes: 0,
-    fournisseurs: 0
-  };
+  stats = { lots: 0, machines: 0, alertes: 0, fournisseurs: 0 };
+  connexionOk = false;
+  erreurConnexion = '';
+  role = '';
+  nom = '';
 
   constructor(private http: HttpClient) {}
 
   ngOnInit() {
-    this.chargerStats();
+  this.role = localStorage.getItem('role') || '';
+  this.nom = localStorage.getItem('nom') || localStorage.getItem('login') || '';
+  this.chargerStats();
+  // Recharge toutes les 30 secondes
+  setInterval(() => this.chargerStats(), 30000);
+}
+
+  getHeaders() {
+    return new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
+    });
+  }
+
+  testerConnexion() {
+    this.http.get<any[]>('http://localhost:8080/api/fournisseurs',
+      { headers: this.getHeaders() }).subscribe({
+      next: (data) => {
+        this.connexionOk = true;
+        this.stats.fournisseurs = data.length;
+        this.chargerStats();
+      },
+      error: (err) => {
+        this.erreurConnexion = `Erreur ${err.status}: ${err.message}`;
+      }
+    });
   }
 
   chargerStats() {
-    const token = localStorage.getItem('token') || '';
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
     this.http.get<any[]>('http://localhost:8080/api/lots-production',
-      { headers }).subscribe({
+      { headers: this.getHeaders() }).subscribe({
       next: (data) => this.stats.lots = data.length,
       error: () => {}
     });
     this.http.get<any[]>('http://localhost:8080/api/machines',
-      { headers }).subscribe({
+      { headers: this.getHeaders() }).subscribe({
       next: (data) => this.stats.machines = data.length,
-      error: () => {}
-    });
-    this.http.get<any[]>('http://localhost:8080/api/alertes/non-lues',
-      { headers }).subscribe({
-      next: (data) => this.stats.alertes = data.length,
-      error: () => {}
-    });
-    this.http.get<any[]>('http://localhost:8080/api/fournisseurs',
-      { headers }).subscribe({
-      next: (data) => this.stats.fournisseurs = data.length,
       error: () => {}
     });
   }

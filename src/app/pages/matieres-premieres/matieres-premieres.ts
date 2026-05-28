@@ -75,31 +75,44 @@ export class MatieresPremieresComponent implements OnInit {
     this.showForm = true;
   }
 
-  sauvegarder() {
-    if (this.editMode) {
-      this.http.put(`http://localhost:8080/api/matieres-premieres/${this.editId}`,
-        this.form, { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Modifié'; this.showForm = false; this.charger(); },
-        error: () => this.erreur = 'Erreur'
-      });
-    } else {
-      this.http.post('http://localhost:8080/api/matieres-premieres',
-        this.form, { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Créé'; this.showForm = false; this.charger(); },
-        error: () => this.erreur = 'Erreur'
-      });
-    }
+ sauvegarder() {
+  if (this.editMode) {
+    this.http.put(`http://localhost:8080/api/matieres-premieres/${this.editId}`,
+      this.form, { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Matière modifiée !';
+        this.showForm = false;
+        setTimeout(() => this.charger(), 300);
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => this.erreur = 'Erreur : ' + err.message
+    });
+  } else {
+    this.http.post('http://localhost:8080/api/matieres-premieres',
+      this.form, { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Matière créée !';
+        this.showForm = false;
+        setTimeout(() => this.charger(), 300);
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => this.erreur = 'Erreur : ' + err.message
+    });
   }
+}
 
-  supprimer(id: number) {
-    if (confirm('Confirmer ?')) {
-      this.http.delete(`http://localhost:8080/api/matieres-premieres/${id}`,
-        { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Supprimé'; this.charger(); },
-        error: () => this.erreur = 'Erreur'
-      });
-    }
+supprimer(id: number) {
+  if (confirm('Confirmer ?')) {
+    this.http.delete(`http://localhost:8080/api/matieres-premieres/${id}`,
+      { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Supprimé !';
+        setTimeout(() => this.charger(), 300);
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => this.erreur = 'Erreur : ' + err.message
+    });
   }
-
+}
   annuler() { this.showForm = false; }
 }

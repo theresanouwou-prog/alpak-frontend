@@ -58,30 +58,43 @@ export class ClientsComponent implements OnInit {
   }
 
   sauvegarder() {
-    if (this.editMode) {
-      this.http.put(`http://localhost:8080/api/clients/${this.editCode}`,
-        this.form, { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Modifié'; this.showForm = false; this.charger(); },
-        error: () => this.erreur = 'Erreur'
-      });
-    } else {
-      this.http.post('http://localhost:8080/api/clients',
-        this.form, { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Créé'; this.showForm = false; this.charger(); },
-        error: () => this.erreur = 'Erreur'
-      });
-    }
+  if (this.editMode) {
+    this.http.put(`http://localhost:8080/api/clients/${this.editCode}`,
+      this.form, { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Client modifié !';
+        this.showForm = false;
+        setTimeout(() => this.charger(), 300);
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => this.erreur = 'Erreur : ' + err.message
+    });
+  } else {
+    this.http.post('http://localhost:8080/api/clients',
+      this.form, { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Client créé !';
+        this.showForm = false;
+        setTimeout(() => this.charger(), 300);
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => this.erreur = 'Erreur : ' + err.message
+    });
   }
+}
 
-  supprimer(code: string) {
-    if (confirm('Confirmer ?')) {
-      this.http.delete(`http://localhost:8080/api/clients/${code}`,
-        { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Supprimé'; this.charger(); },
-        error: () => this.erreur = 'Erreur'
-      });
-    }
+supprimer(code: string) {
+  if (confirm('Confirmer ?')) {
+    this.http.delete(`http://localhost:8080/api/clients/${code}`,
+      { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Supprimé !';
+        setTimeout(() => this.charger(), 300);
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => this.erreur = 'Erreur : ' + err.message
+    });
   }
-
+}
   annuler() { this.showForm = false; }
 }

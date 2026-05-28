@@ -26,7 +26,17 @@ export class FournisseursComponent implements OnInit {
   constructor(private http: HttpClient) {}
 
   ngOnInit() { this.charger(); }
+  recherche = '';
 
+get fournisseursFiltres(): any[] {
+  if (!this.recherche) return this.fournisseurs;
+  const r = this.recherche.toLowerCase();
+  return this.fournisseurs.filter(f =>
+    f.codeFournisseur?.toLowerCase().includes(r) ||
+    f.nom?.toLowerCase().includes(r) ||
+    f.email?.toLowerCase().includes(r)
+  );
+}
   getHeaders() {
     return new HttpHeaders({
       'Content-Type': 'application/json',
@@ -60,20 +70,36 @@ export class FournisseursComponent implements OnInit {
   }
 
   sauvegarder() {
-    if (this.editMode) {
-      this.http.put(`http://localhost:8080/api/fournisseurs/${this.editCode}`,
-        this.form, { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Modifié avec succès'; this.showForm = false; this.charger(); },
-        error: () => this.erreur = 'Erreur de modification'
-      });
-    } else {
-      this.http.post('http://localhost:8080/api/fournisseurs',
-        this.form, { headers: this.getHeaders() }).subscribe({
-        next: () => { this.message = 'Créé avec succès'; this.showForm = false; this.charger(); },
-        error: () => this.erreur = 'Erreur de création'
-      });
-    }
+  if (this.editMode) {
+    this.http.put(`http://localhost:8080/api/fournisseurs/${this.editCode}`,
+      this.form, { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Modifié avec succès !';
+        this.showForm = false;
+        this.erreur = '';
+        setTimeout(() => this.charger(), 300); // ← ajoute setTimeout
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => {
+        this.erreur = 'Erreur : ' + (err.error?.message || err.message);
+      }
+    });
+  } else {
+    this.http.post('http://localhost:8080/api/fournisseurs',
+      this.form, { headers: this.getHeaders() }).subscribe({
+      next: () => {
+        this.message = 'Créé avec succès !';
+        this.showForm = false;
+        this.erreur = '';
+        setTimeout(() => this.charger(), 300); // ← ajoute setTimeout
+        setTimeout(() => this.message = '', 3000);
+      },
+      error: (err) => {
+        this.erreur = 'Erreur : ' + (err.error?.message || err.message);
+      }
+    });
   }
+}
 
   supprimer(code: string) {
     if (confirm('Confirmer la suppression ?')) {

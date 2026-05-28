@@ -1,22 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  background: #f8f9fa;
+  background: #f1f5f9;
 }
 
-.table th {
-  font-size: 13px;
-  font-weight: 600;
-  color: #6c757d;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+:root {
+  --bleu-nuit: #0f172a;
+  --bleu-moyen: #1e293b;
+  --bleu-accent: #3b82f6;
+  --bleu-clair: #60a5fa;
+}
+
+.btn-primary {
+  background-color: var(--bleu-accent) !important;
+  border-color: var(--bleu-accent) !important;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
+.text-primary {
+  color: var(--bleu-accent) !important;
 }
 
 .card {
   border-radius: 12px !important;
+  border: none !important;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  background: var(--bleu-nuit);
+  color: white;
+  font-weight: 600;
 }
 
 .btn {
@@ -25,10 +45,34 @@ body {
 
 .form-control, .form-select {
   border-radius: 8px !important;
+  border: 1.5px solid #e2e8f0;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--bleu-accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #f8fafc;
 }
 
 .badge {
-  font-size: 12px;
-  padding: 5px 10px;
+  font-size: 11px;
+  padding: 4px 10px;
   border-radius: 6px !important;
+}
+
+.shadow-sm {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+}
+
+.alert {
+  border-radius: 10px !important;
+  border: none;
 }

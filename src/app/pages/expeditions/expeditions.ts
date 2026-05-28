@@ -75,12 +75,17 @@ export class ExpeditionsComponent implements OnInit {
   }
 
   sauvegarder() {
-    this.http.post('http://localhost:8080/api/expeditions',
-      this.form, { headers: this.getHeaders() }).subscribe({
-      next: () => { this.message = 'Expédition créée'; this.showForm = false; this.charger(); },
-      error: () => this.erreur = 'Erreur'
-    });
-  }
+  this.http.post('http://localhost:8080/api/expeditions',
+    this.form, { headers: this.getHeaders() }).subscribe({
+    next: () => {
+      this.message = 'Expédition créée !';
+      this.showForm = false;
+      setTimeout(() => this.charger(), 300);
+      setTimeout(() => this.message = '', 3000);
+    },
+    error: (err) => this.erreur = 'Erreur : ' + err.message
+  });
+}
 
   annuler() { this.showForm = false; }
 }

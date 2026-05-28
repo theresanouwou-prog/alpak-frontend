@@ -14,44 +14,76 @@
   <div *ngIf="message" class="alert alert-success">{{ message }}</div>
   <div *ngIf="erreur" class="alert alert-danger">{{ erreur }}</div>
 
-  <!-- Formulaire -->
-  <div *ngIf="showForm" class="card shadow-sm mb-4">
-    <div class="card-header bg-primary text-white fw-semibold">
-      {{ editMode ? 'Modifier' : 'Nouveau' }} Fournisseur
+  <!-- Modal Formulaire -->
+<div *ngIf="showForm"
+     class="position-fixed top-0 start-0 w-100 h-100 d-flex
+            align-items-center justify-content-center"
+     style="background:rgba(0,0,0,0.5); z-index:9999;">
+  <div class="card shadow p-4" style="width:600px; max-height:90vh; overflow-y:auto;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold mb-0">
+        {{ editMode ? 'Modifier' : 'Nouveau' }} Fournisseur
+      </h5>
+      <button class="btn btn-sm btn-outline-secondary" (click)="annuler()">
+        <i class="bi bi-x-lg"></i>
+      </button>
     </div>
-    <div class="card-body">
-      <div class="row g-3">
-        <div class="col-md-4">
-          <label class="form-label">Code *</label>
-          <input class="form-control" [(ngModel)]="form.codeFournisseur"
-                 [disabled]="editMode" placeholder="Ex: F001"/>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label">Nom *</label>
-          <input class="form-control" [(ngModel)]="form.nom" placeholder="Nom du fournisseur"/>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label">Téléphone</label>
-          <input class="form-control" [(ngModel)]="form.telephone" placeholder="+237..."/>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label">Email</label>
-          <input class="form-control" [(ngModel)]="form.email" placeholder="email@exemple.com"/>
-        </div>
-        <div class="col-md-8">
-          <label class="form-label">Adresse</label>
-          <input class="form-control" [(ngModel)]="form.adresse" placeholder="Adresse"/>
-        </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Code *</label>
+        <input class="form-control" [(ngModel)]="form.codeFournisseur"
+               [disabled]="editMode" placeholder="Ex: F001"/>
       </div>
-      <div class="mt-3 d-flex gap-2">
-        <button class="btn btn-primary" (click)="sauvegarder()">
-          <i class="bi bi-save me-2"></i>Sauvegarder
-        </button>
-        <button class="btn btn-outline-secondary" (click)="annuler()">Annuler</button>
+      <div class="col-md-6">
+        <label class="form-label">Nom *</label>
+        <input class="form-control" [(ngModel)]="form.nom"
+               placeholder="Nom du fournisseur"/>
       </div>
+      <div class="col-md-6">
+        <label class="form-label">Téléphone</label>
+        <input class="form-control" [(ngModel)]="form.telephone"
+               placeholder="+237..."/>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input class="form-control" [(ngModel)]="form.email"
+               placeholder="email@exemple.com"/>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Adresse</label>
+        <input class="form-control" [(ngModel)]="form.adresse"
+               placeholder="Adresse"/>
+      </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2 justify-content-end">
+      <button class="btn btn-outline-secondary" (click)="annuler()">
+        Annuler
+      </button>
+      <button class="btn btn-primary" (click)="sauvegarder()">
+        <i class="bi bi-save me-2"></i>Sauvegarder
+      </button>
     </div>
   </div>
-
+</div>
+  <!-- Recherche -->
+<div class="mb-3">
+  <div class="input-group">
+    <span class="input-group-text bg-white">
+      <i class="bi bi-search text-muted"></i>
+    </span>
+    <input type="text"
+           class="form-control border-start-0"
+           [(ngModel)]="recherche"
+           placeholder="Rechercher un fournisseur..."/>
+    <button *ngIf="recherche"
+            class="btn btn-outline-secondary"
+            (click)="recherche = ''">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+</div>
   <!-- Table -->
   <div class="card shadow-sm">
     <div class="card-body p-0">
@@ -67,7 +99,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let f of fournisseurs">
+          <tr *ngFor="let f of fournisseursFiltres">
             <td><span class="badge bg-primary">{{ f.codeFournisseur }}</span></td>
             <td class="fw-semibold">{{ f.nom }}</td>
             <td>{{ f.telephone }}</td>
