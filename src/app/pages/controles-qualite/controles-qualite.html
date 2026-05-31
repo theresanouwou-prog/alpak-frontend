@@ -4,23 +4,30 @@
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h4 class="fw-bold mb-0">
-      <i class="bi bi-clipboard-check text-primary me-2"></i>Contrôle Qualité
+      <i class="bi bi-clipboard-check me-2" style="color:#3b82f6;"></i>Contrôle Qualité
     </h4>
     <button class="btn btn-primary" (click)="nouveau()">
-      <i class="bi bi-plus-lg me-2"></i>Nouveau
+      <i class="bi bi-plus-lg me-2"></i>+ Nouveau
     </button>
   </div>
 
   <div *ngIf="message" class="alert alert-success">{{ message }}</div>
   <div *ngIf="erreur" class="alert alert-danger">{{ erreur }}</div>
 
-  <div *ngIf="showForm" class="card shadow-sm mb-4">
-    <div class="card-header bg-primary text-white fw-semibold">
-      {{ editMode ? 'Modifier' : 'Nouveau' }} Contrôle
-    </div>
-    <div class="card-body">
+  <!-- MODAL -->
+  <div *ngIf="showForm"
+       class="position-fixed top-0 start-0 w-100 h-100 d-flex
+              align-items-center justify-content-center"
+       style="background:rgba(0,0,0,0.5);z-index:9999;">
+    <div class="card shadow p-4" style="width:560px;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">{{ editMode ? 'Modifier' : 'Nouveau' }} Contrôle</h5>
+        <button class="btn btn-sm btn-outline-secondary" (click)="annuler()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
       <div class="row g-3">
-        <div class="col-md-4">
+        <div class="col-md-6">
           <label class="form-label">Lot *</label>
           <select class="form-select" [(ngModel)]="form.lot">
             <option [ngValue]="null">-- Choisir --</option>
@@ -29,41 +36,47 @@
             </option>
           </select>
         </div>
-        <div class="col-md-4">
-          <label class="form-label">Valeur Mesurée</label>
-          <input type="number" class="form-control" [(ngModel)]="form.valeurMesuree"/>
-        </div>
-        <div class="col-md-4">
+        <div class="col-md-6">
           <label class="form-label">Résultat *</label>
           <select class="form-select" [(ngModel)]="form.resultat">
             <option *ngFor="let r of resultats" [value]="r">{{ r }}</option>
           </select>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6">
+          <label class="form-label">Valeur Mesurée</label>
+          <input type="number" class="form-control" [(ngModel)]="form.valeurMesuree"/>
+        </div>
+        <div class="col-md-6">
+  <label class="form-label">Type de Test *</label>
+  <select class="form-select" [(ngModel)]="form.typeTest">
+    <option [ngValue]="null">-- Choisir --</option>
+    <option *ngFor="let t of typesTests" [ngValue]="t">
+      {{ t.nomTest }}
+    </option>
+  </select>
+</div>
+        <div class="col-md-6">
           <label class="form-label">Date Contrôle</label>
           <input type="datetime-local" class="form-control" [(ngModel)]="form.dateControle"/>
         </div>
       </div>
-      <div class="mt-3 d-flex gap-2">
+      <div class="mt-4 d-flex gap-2 justify-content-end">
+        <button class="btn btn-outline-secondary" (click)="annuler()">Annuler</button>
         <button class="btn btn-primary" (click)="sauvegarder()">
           <i class="bi bi-save me-2"></i>Sauvegarder
         </button>
-        <button class="btn btn-outline-secondary" (click)="annuler()">Annuler</button>
       </div>
     </div>
   </div>
 
+  <!-- Table -->
   <div class="card shadow-sm">
     <div class="card-body p-0">
       <table class="table table-hover mb-0">
         <thead class="table-light">
           <tr>
-            <th>ID</th>
-            <th>Lot</th>
-            <th>Valeur</th>
-            <th>Résultat</th>
-            <th>Date</th>
-            <th class="text-end">Actions</th>
+            <th>ID</th><th>LOT</th><th>VALEUR</th>
+            <th>RÉSULTAT</th><th>DATE</th><th class="text-end">ACTIONS</th>
           </tr>
         </thead>
         <tbody>
@@ -83,7 +96,8 @@
               <button class="btn btn-sm btn-outline-primary me-1" (click)="editer(c)">
                 <i class="bi bi-pencil"></i>
               </button>
-              <button class="btn btn-sm btn-outline-danger" (click)="supprimer(c.idTest)">
+              <button class="btn btn-sm btn-outline-danger"
+                      (click)="supprimer(c.idTest)">
                 <i class="bi bi-trash"></i>
               </button>
             </td>

@@ -1,0 +1,122 @@
+<app-sidebar></app-sidebar>
+<app-navbar></app-navbar>
+<div class="main-content">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">
+      <i class="bi bi-people me-2" style="color:#3b82f6;"></i>
+      Utilisateurs
+    </h4>
+    <button class="btn btn-primary" (click)="nouveau()">
+      <i class="bi bi-person-plus me-2"></i>+ Nouveau
+    </button>
+  </div>
+
+  <div *ngIf="message" class="alert alert-success">{{ message }}</div>
+  <div *ngIf="erreur" class="alert alert-danger">{{ erreur }}</div>
+
+  <!-- MODAL -->
+  <div *ngIf="showForm"
+       class="position-fixed top-0 start-0 w-100 h-100 d-flex
+              align-items-center justify-content-center"
+       style="background:rgba(0,0,0,0.5);z-index:9999;">
+    <div class="card shadow p-4" style="width:520px;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">
+          {{ editMode ? 'Modifier' : 'Nouvel' }} Utilisateur
+        </h5>
+        <button class="btn btn-sm btn-outline-secondary" (click)="annuler()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nom *</label>
+          <input class="form-control" [(ngModel)]="form.nom"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Prénom *</label>
+          <input class="form-control" [(ngModel)]="form.prenom"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Login *</label>
+          <input class="form-control" [(ngModel)]="form.login"
+                 [disabled]="editMode"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Rôle</label>
+          <select class="form-select" [(ngModel)]="form.role">
+            <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+          </select>
+        </div>
+        <div class="col-12" *ngIf="!editMode">
+          <label class="form-label">Mot de passe *</label>
+          <input type="password" class="form-control"
+                 [(ngModel)]="form.motDePasse"/>
+        </div>
+      </div>
+      <div class="mt-4 d-flex gap-2 justify-content-end">
+        <button class="btn btn-outline-secondary" (click)="annuler()">
+          Annuler
+        </button>
+        <button class="btn btn-primary" (click)="sauvegarder()">
+          <i class="bi bi-save me-2"></i>Sauvegarder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="chargement" class="text-center py-5">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!chargement" class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>NOM</th>
+            <th>PRÉNOM</th>
+            <th>LOGIN</th>
+            <th>RÔLE</th>
+            <th class="text-end">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of utilisateurs">
+            <td>{{ u.idUser }}</td>
+            <td class="fw-semibold">{{ u.nom }}</td>
+            <td>{{ u.prenom }}</td>
+            <td>{{ u.login }}</td>
+            <td>
+              <span class="badge {{ getRoleBadge(u.role) }}">
+                {{ u.role }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary me-1"
+                      (click)="editer(u)">
+                <i class="bi bi-pencil"></i>.
+              </button>
+              <button class="btn btn-sm btn-outline-danger"
+                      (click)="supprimer(u.idUser)">
+                <i class="bi bi-trash"></i>.
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="utilisateurs.length === 0">
+            <td colspan="6" class="text-center text-muted py-4">
+              Aucun utilisateur
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer text-muted small">
+      {{ utilisateurs.length }} utilisateur(s)
+    </div>
+  </div>
+</div>

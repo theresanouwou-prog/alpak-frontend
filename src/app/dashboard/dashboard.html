@@ -2,21 +2,11 @@
 <app-navbar></app-navbar>
 <div class="main-content">
 
-  <!-- Message de bienvenue -->
   <div class="mb-4">
     <h4 class="fw-bold mb-1">Bonjour, {{ nom }} 👋</h4>
-    <p class="text-muted mb-0">Rôle : <span class="badge bg-primary">{{ role }}</span></p>
-  </div>
-
-  <!-- Diagnostic connexion -->
-  <div *ngIf="connexionOk" class="alert alert-success mb-4">
-    <i class="bi bi-check-circle me-2"></i>
-    Connexion au backend réussie !
-  </div>
-  <div *ngIf="erreurConnexion" class="alert alert-danger mb-4">
-    <i class="bi bi-exclamation-triangle me-2"></i>
-    Erreur de connexion : {{ erreurConnexion }}
-    <br><small>Vérifie que le backend Spring Boot tourne sur le port 8080</small>
+    <p class="text-muted mb-0">
+      Rôle : <span class="badge bg-primary">{{ role }}</span>
+    </p>
   </div>
 
   <!-- Stats -->
@@ -45,17 +35,6 @@
     </div>
     <div class="col-md-3">
       <div class="card shadow-sm p-3 d-flex flex-row align-items-center gap-3">
-        <div class="rounded-3 p-3" style="background:#fef2f2;">
-          <i class="bi bi-bell fs-4 text-danger"></i>
-        </div>
-        <div>
-          <div class="fs-2 fw-bold text-danger">{{ stats.alertes }}</div>
-          <div class="text-muted small">Alertes</div>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card shadow-sm p-3 d-flex flex-row align-items-center gap-3">
         <div class="rounded-3 p-3" style="background:#fffbeb;">
           <i class="bi bi-truck fs-4 text-warning"></i>
         </div>
@@ -65,41 +44,30 @@
         </div>
       </div>
     </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 d-flex flex-row align-items-center gap-3">
+        <div class="rounded-3 p-3" style="background:#fef2f2;">
+          <i class="bi bi-box-seam fs-4 text-danger"></i>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-danger">{{ stats.matieres }}</div>
+          <div class="text-muted small">Matières Premières</div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Raccourcis selon rôle -->
+  <!-- Accès rapide selon rôle -->
   <h5 class="fw-semibold mb-3">Accès rapide</h5>
   <div class="row g-3">
-    <div class="col-md-4">
-      <a routerLink="/lots-production"
+    <div *ngFor="let rc of raccourcis" class="col-md-4">
+      <a [routerLink]="rc.route"
          class="card shadow-sm text-decoration-none p-3
                 d-flex flex-row align-items-center gap-3">
-        <i class="bi bi-layers fs-3" style="color:#3b82f6;"></i>
+        <i class="bi {{ rc.icon }} fs-3"></i>
         <div>
-          <div class="fw-semibold">Lots de Production</div>
-          <small class="text-muted">Gérer et tracer les lots</small>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-4">
-      <a routerLink="/controles-qualite"
-         class="card shadow-sm text-decoration-none p-3
-                d-flex flex-row align-items-center gap-3">
-        <i class="bi bi-clipboard-check fs-3 text-success"></i>
-        <div>
-          <div class="fw-semibold">Contrôle Qualité</div>
-          <small class="text-muted">Résultats des tests</small>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-4">
-      <a routerLink="/interventions"
-         class="card shadow-sm text-decoration-none p-3
-                d-flex flex-row align-items-center gap-3">
-        <i class="bi bi-tools fs-3 text-warning"></i>
-        <div>
-          <div class="fw-semibold">Maintenance</div>
-          <small class="text-muted">Interventions machines</small>
+          <div class="fw-semibold">{{ rc.label }}</div>
+          <small class="text-muted">{{ rc.desc }}</small>
         </div>
       </a>
     </div>

@@ -23,18 +23,27 @@ export class LoginComponent {
   onLogin() {
     this.chargement = true;
     this.erreur = '';
-    this.http.post<any>('http://localhost:8080/api/auth/login', this.loginForm)
-      .subscribe({
-        next: (response: any) => {
-          localStorage.setItem('token', response.token);
-          localStorage.setItem('role', response.role || '');
-          localStorage.setItem('login', this.loginForm.login);
-          this.router.navigate(['/dashboard']);
-        },
-        error: () => {
-          this.erreur = 'Login ou mot de passe incorrect';
-          this.chargement = false;
-        }
-      });
+    this.http.post<any>(
+      'http://localhost:8080/api/auth/login',
+      this.loginForm
+    ).subscribe({
+      next: (response: any) => {
+        console.log('Réponse login:', response);
+        // Sauvegarde tout
+        localStorage.setItem('token', response.token);
+        localStorage.setItem('role', response.role || '');
+        localStorage.setItem('login', response.login || this.loginForm.login);
+        localStorage.setItem('nom', response.nom || '');
+        // Vérifie que c'est bien sauvegardé
+        console.log('Token sauvegardé:', localStorage.getItem('token'));
+        console.log('Role sauvegardé:', localStorage.getItem('role'));
+        this.router.navigate(['/dashboard']);
+      },
+      error: (err) => {
+        console.error('Erreur login:', err);
+        this.erreur = 'Login ou mot de passe incorrect';
+        this.chargement = false;
+      }
+    });
   }
 }

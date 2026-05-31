@@ -25,6 +25,9 @@ export const routes: Routes = [
   { path: 'lots-production', loadComponent: () =>
       import('./pages/lots-production/lots-production').then(m => m.LotsProductionComponent),
       canActivate: [AuthGuard] },
+      { path: 'utilisateurs', loadComponent: () =>
+    import('./pages/utilisateurs/utilisateurs').then(m => m.UtilisateursComponent),
+    canActivate: [AuthGuard] },
   { path: 'controles-qualite', loadComponent: () =>
       import('./pages/controles-qualite/controles-qualite').then(m => m.ControlesQualiteComponent),
       canActivate: [AuthGuard] },
